@@ -22,9 +22,18 @@ from flask import (
 from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = Path(os.environ.get("MINESHIELD_DB", BASE_DIR / "server_info.db"))
+if os.environ.get("MINESHIELD_DB"):
+    DB_PATH = Path(os.environ["MINESHIELD_DB"])
+elif os.environ.get("VERCEL"):
+    DB_PATH = Path("/tmp/mineshield-server-info.db")
+else:
+    DB_PATH = BASE_DIR / "server_info.db"
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    static_folder=str(BASE_DIR.parent / "public" / "static"),
+    static_url_path="/static",
+)
 app.config.update(
     SECRET_KEY=os.environ.get("MINESHIELD_SECRET_KEY") or os.urandom(32),
     SESSION_COOKIE_HTTPONLY=True,
