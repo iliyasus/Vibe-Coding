@@ -19,7 +19,7 @@
 - `Mineshield/mineshield.py` — маршруты и работа с данными.
 - `Mineshield/templates/` — HTML-шаблоны.
 - `public/static/` — CSS, JavaScript и изображения.
-- `app.py` — точка входа для Vercel.
+- `pyproject.toml` — явная точка входа Flask-приложения для Vercel.
 
 ## Локальный запуск
 
