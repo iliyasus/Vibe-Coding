@@ -177,6 +177,17 @@ def test_default_admin_can_login_and_password_is_hashed(monkeypatch, tmp_path):
     assert "Панель".encode() in client.get("/admin").data
 
 
+def test_configured_initial_admin_password_is_hashed(monkeypatch, tmp_path):
+    database = tmp_path / "configured_admin.db"
+    monkeypatch.setattr(mineshield, "DB_PATH", database)
+    monkeypatch.setattr(mineshield, "INITIAL_ADMIN_PASSWORD", "configured-password")
+
+    mineshield.init_db(database)
+
+    assert mineshield.authenticate("admin", "configured-password")
+    assert not mineshield.authenticate("admin", "admin123")
+
+
 def test_login_rejects_bad_password_and_protected_page_requires_signin(
     monkeypatch, tmp_path
 ):
